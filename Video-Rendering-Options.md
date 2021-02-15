@@ -8,7 +8,7 @@ There are two ways to control rendering options. You can pass them as arguments 
 
 `vncserver $DISPLAY -depth 24 -geometry 1200x900 -FrameRate=30 -websocketPort 8443 -cert $HOME/.vnc/self.pem -sslOnly -interface 0.0.0.0 **[OPTIONS]**`
 
-The other option is to pass the options in when connecting to KasmVNC. KasmVNC has added the ability for the client to dynamically control options on connection. Most rendering options can be set dynamically by the client. Not all options have been exposed yet in the KasmVNC web interface, but the code is there for all these options to be set by the client.
+The other option is to pass the options in when connecting to KasmVNC. KasmVNC has added the ability for the client to dynamically control options on connection. Most rendering options can be set dynamically by the client. Not all options have been exposed yet in the KasmVNC web interface, but the code is there for all these options to be set by the client. The defaults for these are set on the client in kasmweb/core/rfb.js near the top. You can currently customize the defaults here for client side settings.
 
 ## Dynamic image quality
 
