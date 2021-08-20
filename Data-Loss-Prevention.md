@@ -35,6 +35,16 @@ Use the following option to allow mouse button releases within a non-selected re
 
 ## Clipboard Protections
 
+### Server to Client Clipboard
+Limit clipboard bytes to send to clients in one transaction. Default 10,000, 0 disables the feature.
+
+-DLP_ClipSendMax
+
+### Client to Server Clipboard
+Limit clipboard bytes to receive from clients in one transaction. Default 10,000, 0 disables feature.
+
+-DLP_ClipAcceptMax
+
 ## Keyboard Protections
 
 ## DLP Logging
