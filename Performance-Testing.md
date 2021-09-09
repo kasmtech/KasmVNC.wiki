@@ -1,5 +1,5 @@
 # Overview
-KasmVNC includes a built in benchmarking feature that performs the following isolated tests, single threaded:
+KasmVNC includes a built in benchmarking feature that performs the following isolated tests, single threaded. Test are done using source images at a fixed resolution of 1600x1200.
 
 * Jpeg compression at quality 8 (64 runs)
 * Jpeg compression at quality 4 (64 runs)
@@ -12,8 +12,8 @@ KasmVNC includes a built in benchmarking feature that performs the following iso
 * Progressive bilinear scaling to 80% (64 runs)
 * Progressive bilinear scaling to 40% (64 runs)
 * Analysis (64 runs) (incl. memcpy overhead)
-* Analysis w/ scroll detection (64 runs) (incl. memcpy overhead)
-* Analysis w/ horizontal scroll detection (32 runs) (incl. memcpy overhead)
+* Analysis w/ vertical scroll detection (64 runs) (incl. memcpy overhead)
+* Analysis w/ horizontal and vertical scroll detection (32 runs) (incl. memcpy overhead)
 
 ## Purpose
 The purpose of these tests is to provide highly isolated and repeatable benchmarks for functions that we intend to improve performance on over time. For example, we are working on vectorizing sections of code for AVX and SSE extensions and we want to have a high level of confidence in our testing and keep a historic trail of our improvements.
@@ -34,6 +34,7 @@ Underlying X server release 12010000, The X.Org Foundation
 
  vncext:      VNC extension running!
  vncext:      Listening for websocket connections on 0.0.0.0 interface(s), port 6800
+ VNCServerST: CPU capability: SSE2 yes, AVX512f yes
  SelfBench:   Running micro-benchmarks (single-threaded, runs depending on task)
  SelfBench:   Jpeg compression at quality 8 took 3095 ms (64 runs)
  SelfBench:   Jpeg compression at quality 4 took 1325 ms (64 runs)
@@ -54,4 +55,9 @@ Underlying X server release 12010000, The X.Org Foundation
 
 Date     | Description                   | Commit  | Jpeg8 | Jpeg4 | Webp8 | Webp4 | NS80 | BS80 | PBS80 | Analysis | ScrollV | ScrollHV
 ---------|-------------------------------|---------|-------|-------|-------|-------|------|------|-------|----------|---------|---------
-20210909 | Initial Test                  | dc21d5f | 3071  | 1314  | 3464  | 2407  | 236  | 1271 | 1271  | 166      | 544     | 2743
+20210909 | Initial Test                  | dc21d5f | 3071  | 1314  | 3464  | 2407  | 236  | 1271 | 1268  | 166      | 544     | 2743
+20210909 | Vectorize Progressive scaling |.        | 3080  | 1308  | 3388  | 2429  | 215  | 1270 | 783   | 190      | 564     | 2656
+
+## Update Notes
+
+* Vectorize Progressive Scaling (20210909) - manual vectorization of progressive bilinear scaling, which can be used in video mode. Progressive scaling provides the best quality by far. The vectorization resulted in a 38% increase in performance of the progressive bilinear scaling function at 80% in size and a 71% increase in speed for scaling to 40% of the original size. 
