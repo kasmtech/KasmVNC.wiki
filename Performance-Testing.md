@@ -52,6 +52,6 @@ Underlying X server release 12010000, The X.Org Foundation
 
 ## Historical Progress
 
-Date     | Description                   | Jpeg8 | Jpeg4 | Webp8 | Webp4 | NS80 | BS80 | PBS80 | Analysis | ScrollV | ScrollHV
----------|-------------------------------|-------|-------|-------|-------|------|------|-------|----------|---------|---------
-20210909 | Initial Test                  | 3071  | 1314  | 3464  | 2407  | 236  | 1271 | 1271  | 166      | 544     | 2743
+Date     | Description                   | Commit  | Jpeg8 | Jpeg4 | Webp8 | Webp4 | NS80 | BS80 | PBS80 | Analysis | ScrollV | ScrollHV
+---------|-------------------------------|---------|-------|-------|-------|-------|------|------|-------|----------|---------|---------
+20210909 | Initial Test                  | dc21d5f | 3071  | 1314  | 3464  | 2407  | 236  | 1271 | 1271  | 166      | 544     | 2743
