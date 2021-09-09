@@ -21,13 +21,11 @@ The purpose of these tests is to provide highly isolated and repeatable benchmar
 ## Running
 All our testing is done on an AWS c5.large instance type running on Ubuntu 18.04 LTS.
 
-`ubuntu@hostname:~$ sudo apt-get update`
-
-`ubuntu@hostname:~$ sudo dpkg -i kasmvncserver_bionic_*.deb`
-
-`ubuntu@hostname:~$ sudo apt-get install -f`
-
-`ubuntu@hostname:~$ /usr/bin/Xvnc -interface 0.0.0.0 -selfBench :1`
+```bash
+ubuntu@hostname:~$ sudo apt-get update
+ubuntu@hostname:~$ sudo dpkg -i kasmvncserver_bionic_*.deb
+ubuntu@hostname:~$ sudo apt-get install -f
+ubuntu@hostname:~$ /usr/bin/Xvnc -interface 0.0.0.0 -selfBench 💯 
 
 Xvnc KasmVNC 0.9 - built Sep  3 2021 14:29:59
 Copyright (C) 1999-2018 KasmVNC Team and many others (see README.me)
@@ -50,6 +48,7 @@ Underlying X server release 12010000, The X.Org Foundation
  SelfBench:   Analysis took 235 ms (64 runs) (incl. memcpy overhead)
  SelfBench:   Analysis w/ scroll detection took 646 ms (64 runs) (incl. memcpy overhead)
  SelfBench:   Analysis w/ horizontal scroll detection took 2852 ms (32 runs) (incl. memcpy overhead)
+```
 
 ## Historical Progress
 
