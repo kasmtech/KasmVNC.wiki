@@ -1,14 +1,57 @@
 # Summary
 
-KasmVNC works well with defaults, however, there are a lot of controls that have been added over time that provide a fine grain level of control of how KasmVNC renders the screen under different conditions.
+KasmVNC works well with defaults, however, there are a lot of controls that have been added over time that provide a fine grain level of control of how KasmVNC renders the screen under different conditions. There are two ways to set rendering options, client side or server side.
 
-## How To Set Rendering Options
+## Client-side Settings
 
-There are two ways to control rendering options. You can pass them as arguments to vncserver when starting the service. This is similar to option VNC flavors, but KasmVNC has more capabilities and thus more optional arguments. The arguments covered in this page should be at the end of the vncserver command, as shown in this example. 
+
+<table>
+  <tr>
+    <td width="200"><img src="https://kasm-static-content.s3.amazonaws.com/kasmvnc/docs/kasmvnc_stream_quality.png" /></td>
+    <td>
+      <p>KasmVNC allows users to change a number of settings that affect rendering quality. Preset modes simplify settings by providing an easy single drop down that will adjust all settings for preset modes of static, low, medium, high, and extreme. Users can set the preset mode to custom and adjust the settings individually. 
+      </p>
+      <p>Preset mode changes are applied immediately without having to reconnect, however, if the user selects custom, they must refresh or disconnect and reconnect for the changes to be applied. The following table lists all options and the values set with each mode.
+      </p>
+    </td>
+  </tr>
+</table>
+
+
+Name                | Low     | Medium   |  High    | Extreme 
+--------------------|---------|----------|----------|---------
+Dynamic Quality Min | 3       | 4        | 7        | 8       
+Dynamic Quality Max | 7       | 9        | 9        | 9       
+Treat Lossless      | 7       | 7        | 8        | 8       
+Frame Rate          | 22      | 24       | 30       | 30      
+Video JPEG Quality. | 5       | 7        | 8        | 8       
+Video WEBP Quality. | 4       | 7        | 8        | 8       
+Video Area          | 65      | 65       | 65       | 100*    
+Video Time          | 5       | 5        | 5        | 100*    
+Video Out Time      | 3       | 3        | 3        | 3*
+Scaling Mode        | Nearest | Nearest  | Nearest  | Nearest*
+Video Mode Width    | 960     | 960      | 1920     | 1920*
+Video Mode Height.  | 540     | 540      | 1080     | 1080*
+
+*Video mode is effectively disabled in Extreme mode
+
+### Resolution
+Modes Medium, High, and Extreme match the resolution of the client and automatically resize if the size of the client changes. The Low mode sets a maximum width of 1280 and dynamically sets the height to keep the aspect ratio. The image is then blown up client side to take up the full screen. The static mode mirrors all settings from medium except that the resolution is fixed at 1280x720, the image is scaled client side to take as much of the screen as possible, but keeping the aspect ratio.
+
+### Anti-Aliasing
+Anti-aliasing is a client side only setting, meaning it can only be set on the client and it does not affect the server. Anti-aliasing affects how the browser will scale images. High resolution screens, such as Apple Retina displays, will result in the browser automatically scaling the entire window without the user knowing. Most high DPI screens result in the browser scaling between 2 and 4 times resulting in KasmVNC resolution that is 1/2 to 1/4th the physical resolution. Scaling can result in blurring due to anti-aliasing that occurs. When Anti-Aliasing is set to Auto Dynamic, KasmVNC will disable anti-aliasing if the scaling ratio is a real number. If scaling is a fractional number, anti aliasing is required. In some cases, KasmVNC can do the wrong thing, in which case the user can set anti-aliasing to on or off.
+
+For mobile devices with small physical screens but high DPI, the anti-aliasing feature will automatically scale out and increase the resolution so that the remote session is more usable on such mobile devices. This behavior will only occur when Anti-Aliasing is set to Auto Dynamic.
+
+## Server-Side Settings
+
+Rendering settings can be supplied as arguments to vncserver when starting the service. The arguments covered in this page should be at the end of the vncserver command, as shown in this example. 
 
 `vncserver $DISPLAY -depth 24 -geometry 1200x900 -FrameRate=30 -websocketPort 8443 -cert $HOME/.vnc/self.pem -sslOnly -interface 0.0.0.0 [OPTIONS]`
 
-The other option is to pass the options in when connecting to KasmVNC. KasmVNC has added the ability for the client to dynamically control options on connection. Most rendering options can be set dynamically by the client. Not all options have been exposed yet in the KasmVNC web interface, but the code is there for all these options to be set by the client. The defaults for these are set on the client in kasmweb/core/rfb.js near the top. You can currently customize the defaults here for client side settings.
+Replace [OPTIONS] in the above example with the various desired settings described below.
+
+> **_NOTE:_** The client can override these settings unless you pass the argument "--IgnoreClientSettingsKasm=1"
 
 ## Dynamic image quality
 
@@ -55,3 +98,5 @@ KasmVNC detects full screen video by looking for high rates of change on at leas
 **-VideoScaling** [0-2] (default 2)
     The scaling method to use in video mode. 0 = nearest, 1 = bilinear, 2 = progressive bilinear
 
+## WEBP vs JPEG
+WEBP is a modern image standard with higher compression and fidelity than JPEG. The client will report if the browser supports WEBP and the server will mix JPEG and WEBP based on compute availability. Because WEBP takes longer to encode, the server may not be able to use WEBP for all screen updates. The quality of WEBP can be better than JPEG and therefore they have separate settings.
