@@ -5,8 +5,9 @@ Feature            | Firefox  | Chrome | Edge  | IE  | Safari  | Safari iOS | Ch
 General            | >= 60    | >= 61  | >= 17 | - | >= 12<sup>1</sup> | 14<sup>1</sup> | >= 80<sup>2</sup>
 Game Pointer Mode  | >= 60    | >= 61  | >= 17 | - | - | - | >= 80<sup>2</sup>
 Pointer Lock       | >= 60    | >= 61  | >= 17 | - | - | - | >= 80<sup>2</sup>
-Webp Images        | >= 65    | >= 61  | >= 80 | - | - | - | >= 80<sup>2</sup>
-Binary Clipboard   | No       | >= 62  | >= 79 | - | - | - | >= 80<sup>2</sup>
+Webp Images        | >= 65    | >= 61  | >= 79 | - | - | - | >= 80<sup>2</sup>
+Seamless Clipboard | -        | >= 62  | >= 79 | - | - | - | >= 80<sup>2</sup>
+Binary Clipboard   | -        | >= 62  | >= 79 | - | - | - | >= 80<sup>2</sup>
 
 <sup>1</sup> Safari does not support basic auth on a websocket connection. Safari will work if alternative authentication is integrated as is the case for the Kasm Workspaces Platform.
 
