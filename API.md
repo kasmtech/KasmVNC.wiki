@@ -100,8 +100,40 @@ Add another user to the session.
    name - the username
    password - the requested password
    write - set to 'true' if the user should have write permissions (control of mouse and keyboard)
+   read - Should the user have read access (optional)
+   owner - Should the owner be able to manage users
 
 example: /api/create_user?name=fred&password=123&write=true
+
+Create User can also be called as a POST with JSON data for bulk operations.
+
+```json
+[
+   { "user": "username1", "password": "password123", "write": true, "read": true, "owner": false },
+   { "user": "username2", "password": "password123", "write": true, "read": true, "owner": false }
+]
+```
+
+### Update a User
+
+/api/update_user
+
+   name - The target username
+   password - The password to update (optional)
+   write - Set to true if the user should have write permission (control of mouse and keyboard) (optional)
+   read - Should the user have read access (optional)
+   owner - Should the owner be able to manage users
+
+example: /api/update_user?name=fred&password=123&write=true
+
+Update User can also be called as a POST with JSON data for bulk operations.
+
+```json
+[
+   { "user": "username1", "write": true, "read": true, "owner": false },
+   { "user": "username2", "write": true, "read": true, "owner": false }
+]
+```
 
 ### Remove User
 Remove a user from the KasmVNC session
@@ -110,9 +142,13 @@ Remove a user from the KasmVNC session
     
    name - username of the user to remove
 
-### Give control to another user
-Give session control (mouse and keyboard control) to another user
+example: /api/remove_user?name=fred
 
-/api/give_control
-   
-   name - Username to give control to
+Remove User can also be called as a POST with JSON data for bulk operations.
+
+```json
+[
+   { "user": "username1" },
+   { "user": "username2" }
+]
+```
