@@ -19,12 +19,9 @@ KasmVNC includes a built in benchmarking feature that performs the following iso
 The purpose of these tests is to provide highly isolated and repeatable benchmarks for functions that we intend to improve performance on over time. For example, we are working on vectorizing sections of code for AVX and SSE extensions and we want to have a high level of confidence in our testing and keep a historic trail of our improvements.
 
 ## Running
-All our testing is done on an AWS c5.large instance type running on Ubuntu 18.04 LTS.
+All our testing is done on an AWS c5.large instance type. 
 
 ```bash
-ubuntu@hostname:~$ sudo apt-get update
-ubuntu@hostname:~$ sudo dpkg -i kasmvncserver_bionic_*.deb
-ubuntu@hostname:~$ sudo apt-get install -f
 ubuntu@hostname:~$ /usr/bin/Xvnc -interface 0.0.0.0 -selfBench :1
 
 Xvnc KasmVNC 0.9 - built Sep  3 2021 14:29:59
@@ -53,13 +50,15 @@ Underlying X server release 12010000, The X.Org Foundation
 
 ## Historical Progress
 
-Date     | Description                   | Commit  | Jpeg8 | Jpeg4 | Webp8 | Webp4 | NS80 | BS80 | PBS80 | Analysis | ScrollV | ScrollHV
----------|-------------------------------|---------|-------|-------|-------|-------|------|------|-------|----------|---------|---------
-20210909 | Initial Test                  | dc21d5f | 3071  | 1314  | 3464  | 2407  | 236  | 1271 | 1268  | 166      | 544     | 2743
-20210909 | Vectorize Progressive scaling | 0cb2c0b | 3080  | 1308  | 3388  | 2429  | 215  | 1270 | 783   | 190      | 564     | 2656
-20210909 | LibJPEG Turbo latest.         | 0cb2c0b | 2087  | 887   | 3386  | 2427  | 211  | 1281 | 782   | 196      | 602     | 2695
+Date     | OS           | Description                   | Commit  | Jpeg8 | Jpeg4 | Webp8 | Webp4 | NS80 | BS80 | PBS80 | Analysis | ScrollV | ScrollHV
+---------|--------------|-------------------------------|---------|-------|-------|-------|-------|------|------|-------|----------|---------|---------
+20210909 | Ubuntu 18.04 | Initial Test                  | dc21d5f | 3071  | 1314  | 3464  | 2407  | 236  | 1271 | 1268  | 166      | 544     | 2743
+20210909 | Ubuntu 18.04 | Vectorize Progressive scaling | 0cb2c0b | 3080  | 1308  | 3388  | 2429  | 215  | 1270 | 783   | 190      | 564     | 2656
+20210909 | Ubuntu 18.04 | LibJPEG Turbo latest.         | 0cb2c0b | 2087  | 887   | 3386  | 2427  | 211  | 1281 | 782   | 196      | 602     | 2695
+20250204 | Ubuntu 22.04 | KasmVNC 1.3.3 Release         | 0ebbbc6 | 1996  | 850   | 1331  | 1862  | 197  | 1209 | 549   | 117      | 394     | 2648
 
 ## Update Notes
 
 * Vectorize Progressive Scaling (20210909) - manual vectorization of progressive bilinear scaling, which can be used in video mode. The vectorization resulted in a 38% increase in performance of the progressive bilinear scaling function at 80% in size and a 71% increase in speed for scaling to 40% of the original size. 
 * LibJPEG Turbo (20210909) - This is a special build of KasmVNC that targets the latest version of libjpeg-turbo rather than using the older version available in the respective OS repos. The latest version has optimizations for AVX and SSE2 extensions. Our testing shows a 32% increase in speed of encoding jpeg. We do not publicly release this build, however, it is used within Kasm Workspaces docker images. 
+* 02/04/2025 - Updated the chart to get a current baseline. Had to upgrade the test baseline to Ubuntu 22.04LTS. 
